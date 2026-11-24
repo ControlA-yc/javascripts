@@ -1,25 +1,14 @@
 {
-  "name": "campus_life_assistant-(2)",
+  "name": "campus-life-assistant",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "private": true,
+  "description": "Campus Life Assistant - 시간표, 과제, 학사일정 관리 앱 (로컬 스토리지 + Node.js 서버 동기화)",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ControlA-yc/javascripts.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/ControlA-yc/javascripts/issues"
-  },
-  "homepage": "https://github.com/ControlA-yc/javascripts#readme",
-  "dependencies": {
-    "express": "^5.3.0"
+  "engines": {
+    "node": ">=18"
   }
 }
