@@ -131,6 +131,7 @@ async function init() {
     setDirty(false);
   }
   showSyncId();
+  bindSyncCodeControls();
 
   window.addEventListener('online', () => { if (isDirty()) pushNow(); else pullIfNewer(); });
   document.addEventListener('visibilitychange', () => {

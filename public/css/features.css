@@ -112,3 +112,19 @@
   padding: 10px 12px; border-radius: 10px;
   background: #fff8e6; border: 1px solid #f7df9c; color: #6e4700; font-size: 0.8rem;
 }
+
+.sync-custom-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sync-custom-box .input-row {
+  flex-wrap: wrap;
+}
+
+.sync-custom-box .mono-input {
+  flex: 1 1 180px;
+  min-width: 0;
+}

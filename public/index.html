@@ -259,6 +259,22 @@
               <input type="text" id="sync-my-id" readonly class="mono-input" />
               <button type="button" onclick="copySyncId()" class="btn btn-primary shrink-0">복사</button>
             </div>
+
+            <div class="sync-custom-box">
+              <label for="sync-custom-input" class="muted">직접 코드 설정 (영문/숫자/-/_ 8~64자)</label>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="sync-custom-input"
+                  placeholder="원하는 ID 입력 (8~64자)"
+                  autocomplete="off"
+                  class="mono-input"
+                />
+                <button type="button" id="sync-set-code-btn" class="btn btn-primary shrink-0">코드 설정</button>
+                <button type="button" id="sync-issue-code-btn" class="btn btn-soft shrink-0">새 코드 발급</button>
+              </div>
+            </div>
+
             <p id="sync-copy-msg" class="copy-msg"></p>
             <p class="sync-warn">
               <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>

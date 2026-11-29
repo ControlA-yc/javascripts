@@ -179,6 +179,7 @@ async function setCustomSyncCode(rawCode){
   clearTimeout(pushTimer);
   syncId = code;
   lsSet(LS_SYNC_ID, code);
+  lsSet(LS_REV, '0');
   localVersion += 1;
   persistLocal();
   setDirty(true);
@@ -255,4 +256,31 @@ function importData(event) {
   };
   reader.onerror = () => { alert('파일을 읽을 수 없습니다.'); input.value = ''; };
   reader.readAsText(file);
+}
+
+function bindSyncCodeControls() {
+  const input = el('sync-custom-input');
+  const setBtn = el('sync-set-code-btn');
+  const issueBtn = el('sync-issue-code-btn');
+
+  if (setBtn && input) {
+    setBtn.addEventListener('click', async () => {
+      const ok = await setCustomSyncCode(input.value);
+      if (ok) input.value = '';
+    });
+
+    input.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const ok = await setCustomSyncCode(input.value);
+        if (ok) input.value = '';
+      }
+    });
+  }
+
+  if (issueBtn) {
+    issueBtn.addEventListener('click', async () => {
+      await issueNewSyncCode();
+    });
+  }
 }
