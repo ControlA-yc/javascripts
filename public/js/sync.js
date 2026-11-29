@@ -38,7 +38,7 @@ async function apiSave(id, data) {
 
 function scheduleSync() {
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(pushNow, 500);
+  pushTimer = setTimeout(pushNow, 150);
 }
 
 async function pushNow() {
@@ -142,6 +142,56 @@ async function applySyncId() {
   if (input) input.value = '';
   setSyncStatus(`연결됨 (${timeText()})`);
   alert('데이터를 불러왔습니다.');
+}
+
+async function setCustomSyncCode(rawCode){
+  const code = String(rawCode || '').trim();
+  if(!SYNC_ID_PATTERN.test(code)){
+    alert('올바른 ID 형식이 아닙니다. (영문/숫자/-/_ 8~64자)');
+    return false;
+  }
+  if(code === syncId){
+    await pushNow();
+    return true;
+  }
+
+  let remote = null;
+  try{
+    remote = await apiLoad(code);
+  } catch(e){
+    alert('서버 확인 중 오류가 발생했습니다. 로컬에는 저장되며 연결 시 업로드됩니다.');
+  }
+
+  if(remote && remote.data){
+    const loadExisting = confirm('이미 해당 코드에 저장된 데이터가 있습니다. 서버 데이터를 불러오시겠습니까? (취소하면 현재 데이터를 업로드합니다.)')
+    clearTimeout(pushTimer);
+    syncId = code;
+    lsSet(LS_SYNC_ID, code);
+    showSyncId();
+    if(loadExisting){
+      localVersion += 1;
+      adoptRemote(remote);
+      setSyncStatus(`연결됨 (${timeText()})`);
+      return true;
+    }
+  }
+
+  clearTimeout(pushTimer);
+  syncId = code;
+  lsSet(LS_SYNC_ID, code);
+  localVersion += 1;
+  persistLocal();
+  setDirty(true);
+  showSyncId();
+  await pushNow();
+  return true;
+}
+
+async function issueNewSyncCode(prefix = ''){
+  const cleanPrefix = String(prefix || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0,20);
+  const randomHex = generateSyncId().slice(0,12);
+  const code = cleanPrefix ? `${cleanPrefix}-${randomHex}` : randomHex;
+  return setCustomSyncCode(code);
 }
 
 async function copySyncId() {

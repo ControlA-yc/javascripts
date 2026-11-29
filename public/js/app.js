@@ -141,6 +141,10 @@ async function init() {
     else pullIfNewer();
   }, 30000);
 
+  window.addEventListener('pagehide', () => {
+    if(isDirty()) pushNow();
+  });
+
   await syncOnStart();
 }
 

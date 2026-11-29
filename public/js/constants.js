@@ -5,7 +5,7 @@ const LS_SYNC_ID = 'cla_sync_id';
 const LS_REV = 'cla_sync_rev';
 const LS_DIRTY = 'cla_sync_dirty';
 
-const SYNC_ID_PATTERN = /^[A-Za-z0-9_-]{16,64}$/;
+const SYNC_ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 const TABS = ['dashboard', 'timetable', 'tasks', 'academic', 'clubs', 'notes', 'notices', 'sync'];
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 const PERIOD_COUNT = 8;
