@@ -16,7 +16,13 @@ function decodeEntities(value) {
     .replace(/\s+/g, ' ')
     .trim();
 }
-
+//임시방편 - 사실 이정도만 해도 될거같긴 한데;
+function stripYeonamPlaza(text) {
+  return String(text || '')
+    .replace(/연암광장/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 function stripTags(html) {
   return decodeEntities(String(html || '').replace(/<[^>]*>/g, ' '));
 }
